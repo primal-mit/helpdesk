@@ -37,7 +37,7 @@ $categories = $category->getCategories();
                         <label class="form-label">
                             <i class="bi bi-card-text text-success me-2"></i> Subject <span class="text-danger fw-bolder ms-1">*</span>
                         </label>
-                        <input type="text" class="form-control" name="subject" placeholder="Brief summary of the issue (e.g., Cannot connect to office Wi-Fi)" required>
+                        <input type="text" class="form-control" name="subject" placeholder="Brief summary of the issue (e.g., Cannot connect to office Wi-Fi)" required value="<?= isset($_SESSION['form_subject']) ? htmlspecialchars($_SESSION['form_subject']) : '' ?>">
                         <div class="valid-feedback">Subject looks good!</div>
                         <div class="invalid-feedback">Please enter a ticket subject.</div>
                     </div>
@@ -83,7 +83,7 @@ $categories = $category->getCategories();
                         <label class="form-label">
                             <i class="bi bi-justify-left text-success me-2"></i> Detailed Description <span class="text-danger fw-bolder ms-1">*</span>
                         </label>
-                        <textarea class="form-control" name="description" rows="2" placeholder="Please provide as much detail as possible to help us troubleshoot the issue..." required minlength="10"></textarea>
+                        <textarea class="form-control" name="description" rows="2" placeholder="Please provide as much detail as possible to help us troubleshoot the issue..." required minlength="10"><?= isset($_SESSION['form_description']) ? htmlspecialchars($_SESSION['form_description']) : '' ?></textarea>
                         <div class="valid-feedback">Description looks good!</div>
                         <div class="invalid-feedback">Description must contain at least 10 characters.</div>
                     </div>
@@ -96,6 +96,10 @@ $categories = $category->getCategories();
                         <small class="text-muted">Allowed formats: JPG, PNG, PDF, DOC, DOCX. Maximum size: 5 MB. </small>
                     </div>
                 </div> 
+
+                        
+                <!-- Alerts -->
+                <?php include('../partials/alerts.php'); ?>
 
                 <div class="text-center mt-3">
                     <button type="button" class="btn btn-light bottom-btn me-3" onclick="goBack()">              

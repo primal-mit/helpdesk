@@ -26,7 +26,7 @@ if ($_SESSION['role'] !== 'Administrator') {
                         
                 <div class="d-flex align-items-center text-dark fw-bold mb-4" style="font-size: 1.1rem;">
                     <i class="bi bi-info-circle me-2"></i> Category Information
-                    <div class="flex-grow-1 ms-3 border-top border-2"></div>
+                <div class="flex-grow-1 ms-3 border-top border-2"></div>
                 </div>
 
                 <div class="row mb-4">                                                 
@@ -34,7 +34,7 @@ if ($_SESSION['role'] !== 'Administrator') {
                         <label class="form-label">
                             Category Name<span class="text-danger fw-bolder ms-1">*</span>
                         </label>
-                        <input type="text" class="form-control" placeholder="Category Name" name="name" required>
+                        <input type="text" class="form-control" placeholder="Category Name" name="name" required value="<?= isset($_SESSION['category_name']) ? htmlspecialchars($_SESSION['category_name']) : '' ?>">
                         <div class="valid-feedback">Looks good!</div>
                         <div class="invalid-feedback">Please enter the category name.</div>
                     </div>
@@ -44,14 +44,12 @@ if ($_SESSION['role'] !== 'Administrator') {
                 <div class="row mb-4">  
                     <div class="col-md-12">
                         <label class="form-label">
-                            Description<span class="text-danger fw-bolder ms-1">*</span>
-                        </label>
-                        <!-- <input type="text" class="form-control" placeholder="Description" name="description"> -->
-                        <textarea class="form-control" placeholder="Description" name="description" rows="3"></textarea>
-
+                            Description (optional)
+                        </label>                        
+                        <textarea class="form-control" placeholder="Description" name="description" rows="3"><?= isset($_SESSION['category_description']) ? htmlspecialchars($_SESSION['category_description']) : '' ?></textarea>
                         
-                        <div class="valid-feedback">Looks good!</div>
-                        <div class="invalid-feedback">Please enter the description.</div>
+                        <!-- <div class="valid-feedback">Looks good!</div>
+                        <div class="invalid-feedback">Please enter the description.</div> -->
                     </div>
                 </div>
 

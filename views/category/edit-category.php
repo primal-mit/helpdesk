@@ -62,11 +62,11 @@ if (!$category_details) {
                 <div class="row mb-4">     
                     <div class="col-md-12">
                         <label class="form-label">
-                            Description<span class="text-danger fw-bolder ms-1">*</span>
+                            Description (optional)
                         </label>
-                        <input type="text" class="form-control" placeholder="Description" name="description" value="<?php echo $category_details['description']; ?>" required>
-                        <div class="valid-feedback">Looks good!</div>
-                        <div class="invalid-feedback">Please enter the description.</div>
+                        <input type="text" class="form-control" placeholder="Description" name="description" value="<?php echo $category_details['description']; ?>">
+                        <!-- <div class="valid-feedback">Looks good!</div>
+                        <div class="invalid-feedback">Please enter the description.</div> -->
                     </div>
                 </div>
 
@@ -83,7 +83,7 @@ if (!$category_details) {
                     </button>
                     <button type="reset" class="btn btn-light bottom-btn">
                         <i class="bi bi-arrow-clockwise"></i> Reset
-                    </button>                            
+                    </button>
                 </div>
                         
             </form>        

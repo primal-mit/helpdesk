@@ -11,14 +11,14 @@ $ticket = new Ticket();
 if (isset($_POST['create_ticket_submit'])) {
     $requester_id = $_SESSION['user_id'];
     $category_id = $_POST['category_id'];
-    $subject = htmlspecialchars(strip_tags($_POST['subject']));
-    $description = htmlspecialchars(strip_tags($_POST['description']));
+    $subject = $_POST['subject'];
+    $description = $_POST['description'];
     $priority_id = $_POST['priority_id'];
 
     //Attachment
     $attachment = "";
 
-        if (isset($_FILES['attachment'])) 
+        if (!empty($_FILES['attachment']['name'])) 
         {
             $file = $_FILES['attachment'];
 
@@ -54,13 +54,16 @@ if (isset($_POST['create_ticket_submit'])) {
         }
 
     $new_ticket_id = $ticket->createTicket($requester_id, $category_id, $subject, $description, $priority_id, $attachment);
-
     
     if ($new_ticket_id) {
         $_SESSION['success'] = "Ticket created successfully.";
+        $_SESSION['form_subject'] = "";
+        $_SESSION['form_description'] = "";
         header("Location: ../views/ticket/my-tickets.php");
         exit();
     } else {
+        $_SESSION['form_subject'] = $subject;
+        $_SESSION['form_description'] = $description;
         header("Location: ../views/ticket/create-ticket.php");
         exit();
     }

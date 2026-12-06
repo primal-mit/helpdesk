@@ -36,7 +36,7 @@ if (!$category) {
         <!-- Card Panel -->
         <div class="card card-panel"  style="max-width: 964px;">
             <div class="mb-3 text-center">
-                <h2 class="card-panel-title"><i class="bi bi-trash fs-3 text-warning"></i> Delete Category</h2>
+                <h2 class="card-panel-title"><i class="bi bi-trash fs-3 text-danger"></i> Delete Category</h2>
                 <p class="card-panel-subtitle">Please confirm the deletion of the category below.</p>
             </div>
 
@@ -46,7 +46,6 @@ if (!$category) {
                 <hr>
                 <p class="mb-0">Category to be deleted: <strong><?php echo htmlspecialchars($category['name']); ?></strong></p>
             </div>
-
 
             <form class="row g-3 needs-validation" novalidate method="POST" action="../../controllers/category_controller.php">  
                 <input type="hidden" class="form-control" name="category_id" required value="<?php echo $category['id']; ?>">                      

@@ -70,14 +70,28 @@ if (isset($_POST['create_user_submit'])) {
 
     if ($result) {
         $_SESSION['success'] = "User created successfully.";
+        $_SESSION['form_first_name'] = "";
+        $_SESSION['form_last_name'] = "";
+        $_SESSION['form_username'] = "";
+        $_SESSION['form_role'] = "";
+        $_SESSION['form_status'] = "";
+        $_SESSION['form_phone_number'] = "";
+        $_SESSION['form_email'] = "";
         header("Location: ../views/user/create-user.php");
         exit();
     } else {
+        $_SESSION['form_first_name'] = $first_name ;
+        $_SESSION['form_last_name'] = $last_name ;
+        $_SESSION['form_username'] = $username ;
+        $_SESSION['form_role'] = $role;
+        $_SESSION['form_status'] = $status;
+        $_SESSION['form_phone_number'] = $phone_number ;
+        $_SESSION['form_email'] = $email ;
+
         header("Location: ../views/user/create-user.php");
         exit();
     }
 }
-
 
 
 if (isset($_POST['update_user_submit'])) {
@@ -151,7 +165,6 @@ if (isset($_POST['update_user_submit'])) {
         exit();
     }
 }
-
 
 
 if (isset($_POST['save_my_profile_submit'])) {

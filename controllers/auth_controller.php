@@ -3,49 +3,44 @@ session_start();
 require_once '../models/Database.php';
 require_once '../models/User.php';
 
-//Login
+//Login (Controller)
 if (isset($_POST['login_submit'])) {
     
     $username = trim($_POST['username']);
     $password = $_POST['password'];
 
-
     //Serverside validation
     if (empty($username)){
         $_SESSION['error'] = "Username is required.";
-        header("Location: ../views/auth/login.php");
-        exit();
+        header("Location: ../views/auth/login.php"); exit();
     }
-
     if (empty($password)){
         $_SESSION['error'] = "Password is required.";
-        header("Location: ../views/auth/login.php");
-        exit();
+        header("Location: ../views/auth/login.php"); exit();
     }
-
+    // Create a new user object and attempt to log in
     $user = new User();   
-
     $loggedInUser = $user->login($username, $password);
 
     if ($loggedInUser) {
         // Securely store user data in session
         $_SESSION['user_id'] = $loggedInUser['id'];
         $_SESSION['first_name'] = $loggedInUser['first_name'];
-        $_SESSION['last_name'] = $loggedInUser['first_name'];
+        $_SESSION['last_name'] = $loggedInUser['last_name'];
         $_SESSION['name'] = $loggedInUser['first_name'] . ' ' . $loggedInUser['last_name'];
         $_SESSION['username'] = $loggedInUser['username'];
         $_SESSION['role'] = $loggedInUser['role'];
 
+        // Redirect based on user role
         switch($loggedInUser['role']){
             case "Administrator": header("Location: ../views/dashboard/dashboard-admin.php"); break;
             case "Agent": header("Location: ../views/ticket/assigned-tickets.php"); break;
             case "Requester": header("Location: ../views/ticket/my-tickets.php"); break;
-        }      
-        
+        }   
         exit();
     } else {
-        header("Location: ../views/auth/login.php");
-        exit();
+        $_SESSION['error'] = "Invalid username or password.";
+        header("Location: ../views/auth/login.php"); exit();
     }
 }
 

@@ -11,29 +11,23 @@ class User {
     public function getUsers($filter_name, $filter_role, $filter_status) {
   
         $query = "SELECT * FROM users WHERE is_enabled = 1";
-
         $params = [];
-
         // Filter by name
         if (!empty($filter_name)) {
             $query .= " AND (first_name LIKE :name1 OR last_name LIKE :name2)";
             $params[':name1'] = "%$filter_name%";
             $params[':name2'] = "%$filter_name%";
         }
-
         // Filter by role
         if (!empty($filter_role)) {
             $query .= " AND role = :role";
             $params[':role'] = $filter_role;
         }
-
         // Filter by status
         if (!empty($filter_status)) {
             $query .= " AND status = :status";
             $params[':status'] = $filter_status;
-        }
-       
-        
+        }         
         $stmt = $this->conn->prepare($query);
         $stmt->execute($params);
         $row = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -153,7 +147,8 @@ class User {
         }
 
         // Update user details in the database
-        $query = "UPDATE users SET first_name = :first_name, last_name = :last_name, username = :username, role = :role, status = :status, phone_number = :phone_number, email = :email WHERE id = :id";
+        $query = "UPDATE users SET first_name = :first_name, last_name = :last_name, username = :username,
+         role = :role, status = :status, phone_number = :phone_number, email = :email WHERE id = :id";
         
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':first_name', $first_name);
@@ -245,7 +240,7 @@ class User {
         }
     }
 
-    //Login
+    //Login (Model)
     public function login($username, $password) {
         $query = "SELECT * FROM users WHERE username = :username LIMIT 1";
 
@@ -260,13 +255,11 @@ class User {
             $_SESSION['error'] = "No user found with the provided username.";
             return false;
         }
-
         // Verify password
         if (!password_verify($password, $row['password'])) {
             $_SESSION['error'] = "Invalid username or password.";
             return false;
         }
-
         // Check account status
         if ($row['status'] == "Inactive") {
             $_SESSION['error'] = "Your account is inactive. Please contact the administrator.";
@@ -275,7 +268,6 @@ class User {
 
         // Remove password before returning session data
         unset($row['password']);
-
         return $row;
     }
 
