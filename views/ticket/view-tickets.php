@@ -32,6 +32,9 @@ if ($_SESSION['role'] !== 'Administrator') {
     $filter_agent_id = $_GET['filter_agent_id'] ?? '';    
     $filter_from_date = $_GET['filter_from_date'] ?? '';    
     $filter_to_date = $_GET['filter_to_date'] ?? '';    
+
+    date_default_timezone_set('Asia/Colombo');
+    $today = date('Y-m-d');
   
 
     $ticket = new Ticket(); 
@@ -144,11 +147,11 @@ if ($_SESSION['role'] !== 'Administrator') {
                         <div class="row">
                             <div class="col-md-4">
                                 <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">From</label>
-                                <input type="date" class="form-control" name="filter_from_date" id="filter_from_date"  placeholder="From" value="<?= $filter_from_date; ?>">
+                                <input type="date" class="form-control" name="filter_from_date" id="filter_from_date"  placeholder="From" value="<?= $filter_from_date; ?>" max="<?= $today; ?>">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">To</label>
-                                <input type="date" class="form-control" name="filter_to_date" id="filter_to_date"  placeholder="To" value="<?= $filter_to_date; ?>">
+                                <input type="date" class="form-control" name="filter_to_date" id="filter_to_date"  placeholder="To" value="<?= $filter_to_date; ?>" max="<?= $today; ?>">
                             </div>
 
                             <div class="col-md-4 mt-4 text-start">
@@ -315,7 +318,47 @@ if ($_SESSION['role'] !== 'Administrator') {
         document.querySelector('[name="filter_category_id"]').value = "";
         document.querySelector('[name="filter_requester_id"]').value = "";
         document.querySelector('[name="filter_agent_id"]').value = "";
+        document.querySelector('[name="filter_from_date"]').value = "";
+        document.querySelector('[name="filter_to_date"]').value = "";
     }
+</script>
+
+
+<script>
+    const fromDate = document.getElementById("filter_from_date");
+    const toDate = document.getElementById("filter_to_date");
+    const today = "<?= $today; ?>";
+
+    function validateDateRange() {
+
+        // Restrict From Date
+        fromDate.max = toDate.value && toDate.value < today
+            ? toDate.value
+            : today;
+
+        // Restrict To Date
+        toDate.min = fromDate.value || "";
+        toDate.max = today;
+
+        // Reset previous validation message
+        toDate.setCustomValidity("");
+
+        // Validate date range
+        if (fromDate.value && toDate.value &&
+            fromDate.value > toDate.value) {
+
+            toDate.setCustomValidity(
+                "To Date cannot be earlier than From Date."
+            );
+        }
+    }
+
+    // Validate when dates are changed
+    fromDate.addEventListener("input", validateDateRange);
+    toDate.addEventListener("input", validateDateRange);
+
+    // Apply restrictions when the page loads
+    validateDateRange();
 </script>
 
 <?php include_once('../partials/footer.php'); ?>
