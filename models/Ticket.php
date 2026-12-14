@@ -83,7 +83,6 @@ class Ticket {
             $query .= " AND t.created_at >= :filter_from_date";
             $params[':filter_from_date'] = $filter_from_date . ' 00:00:00';;
         }
-
         
         if ($filter_to_date != '') {
             $query .= " AND t.created_at <= :filter_to_date";
@@ -127,7 +126,7 @@ class Ticket {
     }
 
 
-    public function countTickets($filter_ticket_id, $filter_status, $filter_priority, $filter_category_id, $filter_requester_id, $filter_agent_id) {
+    public function countTickets($filter_ticket_id, $filter_status, $filter_priority, $filter_category_id, $filter_requester_id, $filter_agent_id,$filter_from_date,$filter_to_date) {
         $query = "SELECT COUNT(*) FROM tickets t WHERE 1 = 1 ";
                   
         $params = [];
@@ -160,6 +159,16 @@ class Ticket {
         if ($filter_agent_id != '') {
             $query .= " AND t.agent_id = :agent_id";
             $params[':agent_id'] = $filter_agent_id;
+        }
+           
+        if ($filter_from_date != '') {
+            $query .= " AND t.created_at >= :filter_from_date";
+            $params[':filter_from_date'] = $filter_from_date . ' 00:00:00';;
+        }
+        
+        if ($filter_to_date != '') {
+            $query .= " AND t.created_at <= :filter_to_date";
+            $params[':filter_to_date'] = $filter_to_date . ' 23:59:59';
         }
 
         $query .= " ORDER BY t.id DESC";

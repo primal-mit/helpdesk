@@ -32,16 +32,13 @@ if ($_SESSION['role'] !== 'Administrator') {
     $filter_agent_id = $_GET['filter_agent_id'] ?? '';    
     $filter_from_date = $_GET['filter_from_date'] ?? '';    
     $filter_to_date = $_GET['filter_to_date'] ?? '';    
-
-    date_default_timezone_set('Asia/Colombo');
-    $today = date('Y-m-d');
-  
+    $today = date('Y-m-d');  
 
     $ticket = new Ticket(); 
     
     // Pagination
     $limit = 8;
-    $tickets_count = $ticket->countTickets($filter_ticket_id,$filter_status,$filter_priority,$filter_category_id,$filter_requester_id,$filter_agent_id);
+    $tickets_count = $ticket->countTickets($filter_ticket_id,$filter_status,$filter_priority,$filter_category_id,$filter_requester_id,$filter_agent_id,$filter_from_date,$filter_to_date);
     $current_page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
     $total_pages = (int) ceil($tickets_count / $limit);
     $offset = ($current_page - 1) * $limit;
