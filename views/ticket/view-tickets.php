@@ -30,6 +30,8 @@ if ($_SESSION['role'] !== 'Administrator') {
     $filter_category_id = $_GET['filter_category_id'] ?? '';
     $filter_requester_id = $_GET['filter_requester_id'] ?? '';
     $filter_agent_id = $_GET['filter_agent_id'] ?? '';    
+    $filter_from_date = $_GET['filter_from_date'] ?? '';    
+    $filter_to_date = $_GET['filter_to_date'] ?? '';    
   
 
     $ticket = new Ticket(); 
@@ -42,7 +44,7 @@ if ($_SESSION['role'] !== 'Administrator') {
     $offset = ($current_page - 1) * $limit;
 
     // Get tickets for current page
-    $tickets = $ticket->getTickets($filter_ticket_id,$filter_status,$filter_priority,$filter_category_id,$filter_requester_id,$filter_agent_id,$limit,$offset);    
+    $tickets = $ticket->getTickets($filter_ticket_id,$filter_status,$filter_priority,$filter_category_id,$filter_requester_id,$filter_agent_id,$filter_from_date,$filter_to_date,$limit,$offset);    
 ?>
 
 
@@ -81,25 +83,7 @@ if ($_SESSION['role'] !== 'Administrator') {
                     <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Ticket ID</label>
                     <input type="text" class="form-control" name="filter_ticket_id" id="filter_ticket_id"  placeholder="Ticket ID" value="<?= $filter_ticket_id; ?>">
                 </div>
-                <div class="col-md-3">
-                    <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Status</label>
-                    <select class="form-select" name="filter_status">
-                        <option value="">All Statuses</option>
-                        <option value="Open" <?= ($filter_status == 'Open') ? 'selected' : '' ?>>Open</option>
-                        <option value="Assigned"<?= ($filter_status == 'Assigned') ? 'selected' : '' ?>>Assigned</option>
-                        <option value="In Progress"<?= ($filter_status == 'In Progress') ? 'selected' : '' ?>>In Progress</option>
-                        <option value="Resolved"<?= ($filter_status == 'Resolved') ? 'selected' : '' ?>>Resolved</option>
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Priority</label>
-                    <select class="form-select" name="filter_priority">
-                        <option value="">All Priorities</option>
-                        <option value="Low" <?= ($filter_priority == 'Low') ? 'selected' : '' ?>>Low</option>
-                        <option value="Medium" <?= ($filter_priority == 'Medium') ? 'selected' : '' ?>>Medium</option>
-                        <option value="High" <?= ($filter_priority == 'High') ? 'selected' : '' ?>>High</option>
-                    </select>
-                </div>
+               
                 <div class="col-md-3">
                     <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Category</label>
                     <select class="form-select " name="filter_category_id">
@@ -110,8 +94,7 @@ if ($_SESSION['role'] !== 'Administrator') {
                     </select>
                 </div>
 
-
-                 <div class="col-md-3">
+                   <div class="col-md-3">
                     <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Requester</label>
                     <select class="form-select" name="filter_requester_id">
                         <option value="">All Requesters</option>
@@ -131,10 +114,56 @@ if ($_SESSION['role'] !== 'Administrator') {
                     </select>
                 </div>
 
-                <div class="col-md-3 text-start">
-                    <button type="button" class="btn btn-outline-secondary me-2 fw-bold" onclick="clearForm()">Clear</button>
-                    <button type="submit" class="btn btn-success fw-bold px-4"><i class="bi bi-funnel me-1"></i> Filter</button>
+
+                <div class="row mt-2">
+                    <div class="col-md-4">
+                        <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Status</label>
+                            <select class="form-select" name="filter_status">
+                                <option value="">All Statuses</option>
+                                <option value="Open" <?= ($filter_status == 'Open') ? 'selected' : '' ?>>Open</option>
+                                <option value="Assigned"<?= ($filter_status == 'Assigned') ? 'selected' : '' ?>>Assigned</option>
+                                <option value="In Progress"<?= ($filter_status == 'In Progress') ? 'selected' : '' ?>>In Progress</option>
+                                <option value="Resolved"<?= ($filter_status == 'Resolved') ? 'selected' : '' ?>>Resolved</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">Priority</label>
+                            <select class="form-select" name="filter_priority">
+                                <option value="">All Priorities</option>
+                                <option value="Low" <?= ($filter_priority == 'Low') ? 'selected' : '' ?>>Low</option>
+                                <option value="Medium" <?= ($filter_priority == 'Medium') ? 'selected' : '' ?>>Medium</option>
+                                <option value="High" <?= ($filter_priority == 'High') ? 'selected' : '' ?>>High</option>
+                            </select>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">From</label>
+                                <input type="date" class="form-control" name="filter_from_date" id="filter_from_date"  placeholder="From" value="<?= $filter_from_date; ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-dark fw-bold mb-1" style="font-size: 0.85rem;">To</label>
+                                <input type="date" class="form-control" name="filter_to_date" id="filter_to_date"  placeholder="To" value="<?= $filter_to_date; ?>">
+                            </div>
+
+                            <div class="col-md-4 mt-4 text-start">
+                                <button type="button" class="btn btn-outline-secondary me-2 fw-bold" onclick="clearForm()">Clear</button>
+                                <button type="submit" class="btn btn-success fw-bold px-4"><i class="bi bi-funnel me-1"></i> Filter</button>
+                            </div>
+                        </div>                        
+                    </div>
                 </div>
+
+
+                 
+              
+
+
             </form>
         </div>
 

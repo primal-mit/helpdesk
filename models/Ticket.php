@@ -33,7 +33,7 @@ class Ticket {
 
 
     // Retrieves all tickets for the Admin/Agent dashboard
-    public function getTickets($filter_ticket_id, $filter_status, $filter_priority, $filter_category_id, $filter_requester_id, $filter_agent_id, $limit, $offset) {
+    public function getTickets($filter_ticket_id, $filter_status, $filter_priority, $filter_category_id, $filter_requester_id, $filter_agent_id, $filter_from_date, $filter_to_date, $limit, $offset) {
         $query = "SELECT 
             t.*,
             c.name AS category_name,
@@ -78,6 +78,17 @@ class Ticket {
             $query .= " AND t.agent_id = :agent_id";
             $params[':agent_id'] = $filter_agent_id;
         }
+    
+        if ($filter_from_date != '') {
+            $query .= " AND t.created_at >= :filter_from_date";
+            $params[':filter_from_date'] = $filter_from_date . ' 00:00:00';;
+        }
+
+        
+        if ($filter_to_date != '') {
+            $query .= " AND t.created_at <= :filter_to_date";
+            $params[':filter_to_date'] = $filter_to_date . ' 23:59:59';
+        }
 
         $query .= " ORDER BY t.id DESC";
         $query .= " LIMIT :limit OFFSET :offset";
@@ -87,7 +98,7 @@ class Ticket {
 
         $stmt = $this->conn->prepare($query);
         $stmt->execute($params);
-        
+
         return $stmt->fetchAll();
     }
 

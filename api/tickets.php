@@ -209,6 +209,8 @@ try {
             $filterStatus = $_GET['status'] ?? '';
             $filterPriority = $_GET['priority'] ?? '';
             $filterCategory = $_GET['category_id'] ?? '';
+            $filterFromDate = $_GET['from_date'] ?? '';
+            $filterToDate = $_GET['to_date'] ?? '';
 
             $statuses = [
                 'Open',
@@ -263,6 +265,8 @@ try {
                 $filterCategory,
                 $filterRequester,
                 $filterAgent,
+                $filterFromDate,
+                $filterToDate,
                 $limit,
                 $offset
             );
