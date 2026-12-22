@@ -108,6 +108,12 @@ class User {
             return false;
         }
 
+        // Check whether email already exists
+        if ($this->checkEmailExists($email)) {
+            $_SESSION['error'] = "Email address already exists.";
+            return false;
+        }
+
         // Hash the password (username is the default password for new users)
         $hashed_password = password_hash($username, PASSWORD_DEFAULT);
 
@@ -143,6 +149,12 @@ class User {
 
         if ($stmt->rowCount() > 0) {
             $_SESSION['error'] = "Username already exists. Please choose a different username.";
+            return false;
+        }
+
+        // Check whether email already exists
+        if ($this->checkEmailExists($email, $id)) {
+            $_SESSION['error'] = "Email address already exists.";
             return false;
         }
 
@@ -286,6 +298,12 @@ class User {
             return false;
         }
 
+        // Check whether email already exists
+        if ($this->checkEmailExists($email)) {
+            $_SESSION['error'] = "Email address already exists.";
+            return false;
+        }
+
         // Hash the password
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
@@ -309,19 +327,28 @@ class User {
             return false;
         }
     }
+    
+    public function checkEmailExists($email, $id = null) {
 
-    public function checkEmailExists($email) {
-        $query = "SELECT * FROM users WHERE email = :email LIMIT 1";
+        $query = "SELECT 1 FROM users WHERE email = :email";
+
+        if ($id !== null) {
+            $query .= " AND id != :id";
+        }
+
+        $query .= " LIMIT 1";
+
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':email', $email);
+        $stmt->bindValue(':email', trim($email));
+
+        if ($id !== null) {
+            $stmt->bindParam(':id', $id);
+        }
+
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return true;
-        }else {
-            return false;
-        }
-    }   
+        return $stmt->fetchColumn() !== false;
+    }
     
     function updatePassword($email, $newPassword) {
         $hashed_password = password_hash($newPassword, PASSWORD_DEFAULT);

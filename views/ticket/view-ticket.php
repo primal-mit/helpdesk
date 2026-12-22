@@ -184,7 +184,7 @@ $comments = $comment->getCommentsByTicket($ticket_id);
                         if (in_array($extension, $imageExtensions, true)):
                         ?>
                             <a href="../../uploads/tickets/<?= htmlspecialchars($ticket['attachment']) ?>">
-                                <img src="../../uploads/tickets/<?= htmlspecialchars($ticket['attachment']) ?>" alt="" height="120px" width="150px">                          
+                                <img src="../../uploads/tickets/<?= htmlspecialchars($ticket['attachment']) ?>" alt="" height="240px" width="300px">                          
                             </a>
                         <?php endif; ?>
 
