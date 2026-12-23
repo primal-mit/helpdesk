@@ -38,6 +38,7 @@
             <div class="tsidebar-div">Administration</div>
             <a href="../user/view-users.php" id="sb_manage_users" class="sidebar-link"><i class="bi bi-people fs-5"></i> Manage Users</a>
             <a href="../category/manage-categories.php" id="sb_manage_categories" class="sidebar-link"><i class="bi bi-tags text-muted fs-5"></i> Manage Categories</a>
+            <a href="../reports/ticket-report.php" id="sb_reports" class="sidebar-link"><i class="bi bi-bar-chart-line text-muted fs-5"></i> Reports</a>
         <?php endif ?>  
 
         <div class="tsidebar-div">Settings</div>
