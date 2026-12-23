@@ -64,9 +64,11 @@ if ($_SESSION['role'] !== 'Administrator') {
                     <i class="bi bi-arrow-clockwise me-1"></i> Reload
                 </button> 
                 <a href="../../views/ticket/create-ticket.php">
-                <button class="btn btn-success fw-bold shadow-sm px-4 rounded-pill">
-                    <i class="bi bi-plus-lg me-1"></i> New Ticket
-                </button>
+                <?php if ($_SESSION['role'] == 'Requester'):?>
+                    <button class="btn btn-success fw-bold shadow-sm px-4 rounded-pill">
+                        <i class="bi bi-plus-lg me-1"></i> New Ticket
+                    </button>
+                <?php endif ?>
                 </a>
             </div>
         </div>

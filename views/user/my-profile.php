@@ -55,16 +55,20 @@ $ticket = new Ticket();
                 <div class="col-md-6 d-flex flex-column align-items-center align-items-md-end text-center text-md-end pe-md-4">
                     
                     <!-- Ticket Count -->
-                    <div class="mb-4">
-                        <h1 class="display-4 fw-bold text-success mb-0 lh-1"><?= $ticket->getMyTicketsCount(); ?></h1>
-                        <span class="text-secondary fw-semibold">Submitted Tickets</span>
-                    </div>
+                    <?php if ($_SESSION['role'] == 'Requester'):?>
+                        <div class="mb-4">
+                            <h1 class="display-4 fw-bold text-success mb-0 lh-1"><?= $ticket->getMyTicketsCount(); ?></h1>
+                            <span class="text-secondary fw-semibold">Submitted Tickets</span>
+                        </div>
+                    <?php endif ?>
 
                     <!-- Action Buttons -->
                     <div class="d-flex flex-column gap-3 w-100" style="max-width: 220px;">
-                        <a href="../../views/ticket/my-tickets.php" class="btn btn-outline-success d-flex align-items-center justify-content-center gap-2 py-2">
-                            <i class="bi bi-ticket-detailed"></i> View my Tickets
-                        </a>
+                        <?php if ($_SESSION['role'] == 'Requester'):?>
+                            <a href="../../views/ticket/my-tickets.php" class="btn btn-outline-success d-flex align-items-center justify-content-center gap-2 py-2">
+                                <i class="bi bi-ticket-detailed"></i> View my Tickets
+                            </a>
+                        <?php endif ?>
                         <a href="../../views/user/change-password.php" class="btn btn-outline-secondary d-flex align-items-center justify-content-center gap-2 py-2">
                             <i class="bi bi-shield-lock"></i> Change Password
                         </a>

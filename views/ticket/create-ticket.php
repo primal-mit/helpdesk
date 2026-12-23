@@ -5,6 +5,11 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }  
 
+if ($_SESSION['role'] !== 'Requester') {
+    echo "Access Denied. You do not have permission to access this page.";
+    exit();
+}
+
 require_once '../../models/Database.php';
 require_once '../../models/Category.php';
 $category = new Category();

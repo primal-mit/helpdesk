@@ -29,11 +29,11 @@ if ($_SESSION['role'] !== 'Agent') {
                 <h2 class="fw-bolder mb-1 text-dark fs-3">My Assigned Tickets</h2>
                 <p class="text-muted mb-0 fw-medium">View My assigned tickets and view their current status.</p>
             </div>
-            <div>
+            <!-- <div>
                 <button class="btn btn-success fw-bold shadow-sm px-4 rounded-pill">
                     <i class="bi bi-plus-lg me-1"></i> New Ticket
                 </button>
-            </div>
+            </div> -->
         </div>
 
         
